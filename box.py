@@ -4,7 +4,7 @@
     python box.py job script.py --show      only print the command, run nothing
     python box.py probe probe.py --inside-box     ask the box what is still open
 
-NOT RUN ON DOCKER YET. The flags come from Docker's documentation. See NOT-TESTED.md.
+Tested with Docker on Linux. See TESTED.md for what was not tested.
 Needs Python 3.10 or newer, nothing else. Words after the script name go to the script.
 """
 import shlex

@@ -1,6 +1,8 @@
 # Lock AI-written code in a sandbox, step by step
 
-> **NOT RUN ON DOCKER YET.** The Docker commands in this kit come from Docker's own documentation, but we have not run them in a real container. The Python code around them is tested. What was and was not checked is listed in [NOT-TESTED.md](NOT-TESTED.md).
+[![Docker test](https://github.com/vikrampatel5/lock-ai-code-in-a-sandbox-step-by-step/actions/workflows/docker-test.yml/badge.svg)](https://github.com/vikrampatel5/lock-ai-code-in-a-sandbox-step-by-step/actions/workflows/docker-test.yml)
+
+> **Tested in real Docker containers on Linux**, again on every push. Not tested on Docker Desktop for Windows or Mac. The full list is in [TESTED.md](TESTED.md).
 
 Your AI wrote a script, and you are about to run it. **Let's put it in a locked box first, in five steps.**
 
@@ -85,7 +87,7 @@ If your script calls an AI model over the internet, keep that call outside the b
 
 ## Honest limits
 
-- **Not run on Docker by us yet.** See [NOT-TESTED.md](NOT-TESTED.md).
+- **Tested on Linux only.** Not on Docker Desktop for Windows or Mac. See [TESTED.md](TESTED.md).
 - **It limits damage. It is not unbreakable.** A container shares the kernel, the core of the operating system, with the machine it runs on. For code you really do not trust, look at gVisor or a microVM.
 - **Read-only is still readable.** Keep passwords and keys out of the folder.
 - **Never mount the Docker socket** (`/var/run/docker.sock`). It gives control over the whole machine.
@@ -102,7 +104,7 @@ If your script calls an AI model over the internet, keep that call outside the b
 | `job/` | a harmless sample script with made-up sales |
 | `probe/probe.py` | reports what is still open from inside the box |
 | `with-packages/` | an image with packages already inside |
-| `tests/` | 16 tests that need no Docker: `pip install pytest`, then `python -m pytest -q` |
+| `tests/` | 16 tests that need no Docker, and 11 that start real containers: `pip install pytest`, then `python -m pytest -q` |
 
 ## Sources
 
