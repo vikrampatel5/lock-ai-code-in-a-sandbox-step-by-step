@@ -1,0 +1,23 @@
+name: Docker test
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  locked-box:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install pytest
+      - run: docker version && swapon --show
+      - run: python -m pytest -v -rA
+        env:
+          REQUIRE_DOCKER: "1"
